@@ -457,20 +457,54 @@ function openCalendarMenu() {
   document.body.appendChild(menu);
 }
 
+
 function runCalendarShortcut(periodo) {
   const menu = document.getElementById("calendar-menu");
   if (menu) menu.remove();
 
   const nomi = {
-    "Oggi": "JARVIS%20-%20Oggi",
-    "Domani": "JARVIS%20-%20Domani",
-    "Calendario": "JARVIS%20-%20Calendario"
+    "Oggi": "JARVIS - Oggi",
+    "Domani": "JARVIS - Domani",
+    "Calendario": "JARVIS - Calendario"
   };
 
-  if (nomi[periodo]) {
-    window.location.href =
-      "shortcuts://run-shortcut?name=" + nomi[periodo];
+  if (!nomi[periodo]) return;
+
+  const callbackUrl =
+    "https://christian-097.github.io/jarvis-assistant/?calendarReturn=1";
+
+  const shortcutUrl =
+    "shortcuts://x-callback-url/run-shortcut" +
+    "?name=" + encodeURIComponent(nomi[periodo]) +
+    "&x-success=" + encodeURIComponent(callbackUrl);
+
+  window.location.href = shortcutUrl;
+}
+
+function receiveCalendarResult() {
+  const params = new URLSearchParams(window.location.search);
+
+  if (params.get("calendarReturn") === "1") {
+    const result = params.get("result");
+    const reply = document.getElementById("reply");
+
+    if (reply) {
+      reply.textContent = result ||
+        "Comando completato, ma nessun risultato ricevuto.";
+    }
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
   }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", receiveCalendarResult);
+} else {
+  receiveCalendarResult();
 }
 
 
