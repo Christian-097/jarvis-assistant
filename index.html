@@ -483,21 +483,11 @@ function runCalendarShortcut(periodo) {
 
 function receiveCalendarResult() {
   const params = new URLSearchParams(window.location.search);
+  const reply = document.getElementById("reply");
 
-  if (params.get("calendarReturn") === "1") {
-    const result = params.get("result");
-    const reply = document.getElementById("reply");
-
-    if (reply) {
-      reply.textContent = result ||
-        "Comando completato, ma nessun risultato ricevuto.";
-    }
-
-    window.history.replaceState(
-      {},
-      document.title,
-      window.location.pathname
-    );
+  if (reply && window.location.search) {
+    reply.textContent =
+      "PARAMETRI RICEVUTI: " + window.location.search;
   }
 }
 
