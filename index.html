@@ -289,9 +289,9 @@ footer {
 
   <section class="grid">
 
-    <button class="module" onclick="openModule('PERSONAL')">
+    <button class="module" onclick="openCalendarMenu()">
       <span class="symbol">◷</span>
-      <strong>PERSONAL</strong>
+      <strong>CALENDAR</strong>
       <small>Agenda e attività</small>
     </button>
 
@@ -365,12 +365,7 @@ setInterval(updateClock, 1000);
 
 function openModule(name) {
   if (name === "PERSONAL" || name === "CALENDAR") {
-    document.getElementById("reply").textContent =
-      "Apertura del calendario J.A.R.V.I.S....";
-
-    window.location.href =
-      "shortcuts://run-shortcut?name=JARVIS%20-%20Calendario";
-
+    openCalendarMenu();
     return;
   }
 
@@ -378,6 +373,31 @@ function openModule(name) {
     "Modulo " + name +
     " selezionato. Integrazione in fase di sviluppo.";
 }
+
+function openCalendarMenu() {
+  const scelta = prompt(
+    "J.A.R.V.I.S. CALENDAR\n\n" +
+    "1 - Oggi\n" +
+    "2 - Domani\n" +
+    "3 - Prossimi 7 giorni\n\n" +
+    "Inserisci il numero della tua scelta:"
+  );
+
+  const comandi = {
+    "1": "JARVIS%20-%20Oggi",
+    "2": "JARVIS%20-%20Domani",
+    "3": "JARVIS%20-%20Calendario"
+  };
+
+  if (comandi[scelta]) {
+    document.getElementById("reply").textContent =
+      "Apertura del calendario...";
+
+    window.location.href =
+      "shortcuts://run-shortcut?name=" + comandi[scelta];
+  }
+}
+
 
 function sendMessage() {
   const input = document.getElementById("message");
