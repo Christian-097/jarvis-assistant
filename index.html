@@ -482,13 +482,21 @@ function runCalendarShortcut(periodo) {
 }
 
 function receiveCalendarResult() {
-  const params = new URLSearchParams(window.location.search);
   const reply = document.getElementById("reply");
 
-  if (reply && window.location.search) {
-    reply.textContent =
-      "PARAMETRI RICEVUTI: " + window.location.search;
+  function checkUrl() {
+    if (reply) {
+      reply.textContent = "URL ATTUALE: " + window.location.href;
+    }
   }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkUrl();
+  });
+
+  window.addEventListener("pageshow", checkUrl);
+
+  checkUrl();
 }
 
 if (document.readyState === "loading") {
