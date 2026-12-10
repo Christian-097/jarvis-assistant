@@ -514,5 +514,26 @@ function sendMessage() {
 }
 </script>
 
+<script>
+function importClipboardTest() {
+  const reply = document.getElementById("reply");
+
+  navigator.clipboard.readText()
+    .then(text => {
+      reply.textContent = text
+        ? "CONTENUTO APPUNTI: " + text
+        : "Gli Appunti sono vuoti.";
+    })
+    .catch(error => {
+      reply.textContent = "Impossibile leggere gli Appunti: " + error;
+    });
+}
+</script>
+
+<button onclick="importClipboardTest()" 
+style="position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:9999; background:#087cff; color:white; padding:14px 22px; border:1px solid #45aaff; border-radius:12px; font-weight:bold;">
+IMPORTA RISULTATO
+</button>
+  
 </body>
 </html>
