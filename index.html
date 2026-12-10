@@ -482,21 +482,23 @@ function runCalendarShortcut(periodo) {
 }
 
 function receiveCalendarResult() {
-  const reply = document.getElementById("reply");
+  const params = new URLSearchParams(window.location.search);
 
-  function checkUrl() {
+  if (params.get("calendarReturn") === "1") {
+    const result = params.get("result");
+    const reply = document.getElementById("reply");
+
     if (reply) {
-      reply.textContent = "URL ATTUALE: " + window.location.href;
+      reply.textContent = result ||
+        "Comando completato, ma nessun risultato ricevuto.";
     }
+
+    window.history.replaceState(
+      {},
+      document.title,
+      window.location.pathname
+    );
   }
-
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden) checkUrl();
-  });
-
-  window.addEventListener("pageshow", checkUrl);
-
-  checkUrl();
 }
 
 if (document.readyState === "loading") {
